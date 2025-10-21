@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrestigePlay - Top Up Game</title>
+    
+    <!-- Link CSS Bootstrap dari CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+    <!-- Link untuk Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* Mengatur layout utama menjadi 2 kolom: sidebar dan konten utama */
+        body {
+            display: grid;
+            grid-template-columns: 220px 1fr; 
+            grid-template-rows: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* Styling untuk Sidebar */
+        .sidebar {
+            background-color: #ffffff;
+            padding: 20px;
+            border-right: 1px solid #dee2e6;
+        }
+
+        .sidebar-nav { list-style: none; padding: 0; margin: 0; }
+        .sidebar-nav-item a {
+            display: flex; align-items: center; padding: 12px 20px;
+            text-decoration: none; color: #495057; border-radius: 8px;
+            margin-bottom: 8px; font-weight: 500;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .sidebar-nav-item a:hover { background-color: #e9ecef; color: #0d6efd; }
+        .sidebar-nav-item a.active {
+            background-color: #e7e5ff; color: #0d6efd; font-weight: bold;
+        }
+        .sidebar-nav-item a i { font-size: 1.2rem; margin-right: 15px; }
+        .main-content { overflow-y: auto; }
+        .carousel-item img { border-radius: 12px; }
+
+        /* --- Style untuk Grid Game --- */
+        .games-grid {
+            display: grid;
+            /* Diubah untuk menampilkan 5 kolom yang sama lebarnya */
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px; /* Jarak antar kartu */
+        }
+
+        .game-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #212529;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            overflow: hidden; /* Agar gambar tidak keluar dari border-radius */
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative; /* Diperlukan untuk badge diskon */
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px); /* Efek mengangkat saat di-hover */
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .game-card img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1; /* Membuat gambar menjadi kotak */
+            object-fit: cover; /* Memastikan gambar menutupi area tanpa distorsi */
+        }
+
+        .game-card-title {
+            padding: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background-color: #dc3545; /* Warna merah */
+            color: white;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .site-footer a {
+            color: #6c757d;
+            text-decoration: none;
+        }
+        .site-footer a:hover {
+            color: #0d6efd;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- BAGIAN 1: SIDEBAR KIRI -->
+    <aside class="sidebar">
+        <ul class="sidebar-nav">
+            <li class="sidebar-nav-item">
+                <a href="#" class="active"><i class="bi bi-house-door-fill"></i><span>Home</span></a>
+            </li>
+            <li class="sidebar-nav-item">
+                <a href="transaksi.html"><i class="bi bi-receipt"></i><span>Transaksi</span></a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- BAGIAN 2: KONTEN UTAMA -->
+    <div class="main-content">
+        <!-- Navbar atas -->
+        <nav class="navbar bg-white py-2 border-bottom sticky-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#"><img src="logo1.png" alt="PrestigePlay Logo" style="height: 60px; width: 120px; transform: scale(1,2)"></a>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Cari Game..." aria-label="Search"/>
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </nav>
+
+        <!-- Konten di bawah navbar -->
+        <main class="container-fluid p-4">
+            <!-- CAROUSEL -->
+            <div id="heroCarousel" class="carousel slide carousel-dark" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active"><img src="1.png" class="d-block w-100" alt="Promo Game 1"></div>
+                    <div class="carousel-item"><img src="2.png" class="d-block w-100" alt="Promo Game 2"></div>
+                    <div class="carousel-item"><img src="3.png" class="d-block w-100" alt="Promo Game 3"></div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous</span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next</span></button>
+            </div>
+
+            <!-- GRID GAME POPULER -->
+            <h2 class="mt-4 mb-3"><i class="bi bi-stars text-warning"></i> Lagi Populer</h2>
+            <div class="games-grid">
+                <!-- Card 1 -->
+                <a href="PP_ML.html" class="game-card">
+                    <img src="ML.jpg" alt="Mobile Legends">
+                    <div class="game-card-title">Mobile Legends</div>
+                </a>
+                <!-- Card 2 -->
+                <a href="PP_VALO.html" class="game-card">
+                    <span class="discount-badge">-7%</span>
+                    <img src="VALO.jpg" alt="VALORANT">
+                    <div class="game-card-title">VALORANT</div>
+                </a>
+                <!-- Card 3 -->
+                <a href="PP_FF.html" class="game-card">
+                    <span class="discount-badge">-36%</span>
+                    <img src="FF.jpg" alt="Free Fire">
+                    <div class="game-card-title">Free Fire</div>
+                </a>
+                <!-- Card 4 -->
+                <a href="PP_WW.html" class="game-card">
+                    <img src="WW.jpg" alt="Rewards">
+                    <div class="game-card-title">Wuthering Waves</div>
+                </a>
+                <!-- Card 5 -->
+                <a href="PP_HOK.html" class="game-card">
+                    <img src="HOK.jpg" alt="Honor of Kings">
+                    <div class="game-card-title">Honor of Kings</div>
+                </a>
+                <!-- Card 6 -->
+                <a href="PP_DF.html" class="game-card">
+                    <img src="DF.jpg" alt="DF-STEAM">
+                    <div class="game-card-title">DELTA FORCE - STEAM</div>
+                </a>
+                <!-- Card 7 -->
+                <a href="PP_GI.html" class="game-card">
+                    <img src="GI.jpg" alt="Genshin Impact">
+                    <div class="game-card-title">Genshin Impact</div>
+                </a>
+                <!-- Card 8 -->
+                <a href="pembelian_pubg.html" class="game-card">
+                     <span class="discount-badge">-10%</span>
+                    <img src="PUBGM.jpg" alt="PUBG Mobile">
+                    <div class="game-card-title">PUBG Mobile</div>
+                </a>
+                 <!-- Card 9 -->
+                <a href="PP_STEAM.html" class="game-card">
+                    <img src="STEAM.jpg" alt="Steam">
+                    <div class="game-card-title">Steam Voucher</div>
+                </a>
+                 <!-- Card 10 -->
+                <a href="PP_HSR.html" class="game-card">
+                    <span class="discount-badge">-29%</span>
+                    <img src="HSR.jpg" alt="Honkai Star Rail">
+                    <div class="game-card-title">Honkai: Star Rail</div>
+                </a>
+            </div>
+        </main>
+                <footer class="site-footer bg-white p-4 mt-4 border-top">
+            <div class="container-fluid">
+                <div class="row text-center text-md-start">
+                    <!-- Kolom 1: Bantuan & Layanan -->
+                    <div class="col-md-4 mb-3">
+                        <h5 class="fw-bold mb-3">Bantuan & Layanan</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="#">Hubungi Kami</a></li>
+                            <li class="mb-2"><a href="#">Cara Belanja</a></li>
+                            <li class="mb-2"><a href="#">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <!-- Kolom 2: Kebijakan & Legal -->
+                    <div class="col-md-4 mb-3">
+                        <h5 class="fw-bold mb-3">Kebijakan & Legal</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="#">Syarat & Ketentuan</a></li>
+                            <li class="mb-2"><a href="#">Kebijakan Privasi</a></li>
+                            <li class="mb-2"><a href="#">Kebijakan Pengembalian</a></li>
+                        </ul>
+                    </div>
+                    <!-- Kolom 3: Media Sosial -->
+                    <div class="col-md-4 mb-3">
+                        <h5 class="fw-bold mb-3">Media Sosial</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="https://www.instagram.com/">Instagram</a></li>
+                            <li class="mb-2"><a href="https://web.facebook.com/?locale=id_ID&_rdc=1&_rdr#">Facebook</a></li>
+                            <li class="mb-2"><a href="https://x.com/">Twitter (X)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <hr>
+                <div class="text-center text-muted">
+                    &copy; 2025 PrestigePlay. All Rights Reserved.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Link JavaScript Bootstrap di akhir body -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+</body>
+</html>
+
